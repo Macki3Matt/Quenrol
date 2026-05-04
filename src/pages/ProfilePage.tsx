@@ -28,7 +28,7 @@ export function ProfilePage({ profile, refreshProfile, toast }: ProfilePageProps
       const { data, error } = await supabase
         .from("ticket_queue_view")
         .select("*")
-        .eq("user_id", profile.id)
+        .eq("user_id", profile?.id)
         .order("created_at", { ascending: false })
         .limit(8);
       if (error) toast("Could not load history", error.message, "error");

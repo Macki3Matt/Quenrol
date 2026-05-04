@@ -26,15 +26,15 @@ export function TicketPage({ profile, activeTicket, refreshActiveTicket, toast, 
     if (!activeTicket?.id) return;
     let ignore = false;
     async function loadTicket() {
-      const { data, error } = await supabase.from("ticket_queue_view").select("*").eq("id", activeTicket.id).single();
+      const { data, error } = await supabase.from("ticket_queue_view").select("*").eq("id", activeTicket?.id).single();
       if (!ignore) {
         if (error) toast("Could not refresh ticket", error.message, "error");
         else setTicket(data as QueueTicket);
       }
     }
     loadTicket();
-    const channel = supabase.channel(`ticket-${activeTicket.id}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "tickets", filter: `id=eq.${activeTicket.id}` }, () => loadTicket())
+    const channel = supabase.channel(`ticket-${activeTicket?.id}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "tickets", filter: `id=eq.${activeTicket?.id}` }, () => loadTicket())
       .on("postgres_changes", { event: "*", schema: "public", table: "offices" }, () => loadTicket())
       .subscribe();
     return () => {
